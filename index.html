@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Dani · AI Solutions Engineer</title>
+<meta name="description" content="AI solutions engineer building GenAI systems on live advertising data: RAG and agent pipelines across Google, Yahoo and Meta Ads, config-driven and multi-tenant, handed over to the client team. Based in Bali, Indonesia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#2f6df0;
+    --accent-h:#4c81f2;
+    --accent-d:#82a7f6;
+    --accent-soft:rgba(47,109,240,0.1);
+    --accent-line:rgba(47,109,240,0.24);
+  }
+  html{scroll-behavior:smooth;scroll-padding-top:70px;}
+  body{margin:0;background:#fff;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+  *{box-sizing:border-box;}
+  ::selection{background:rgba(91,80,230,0.18);}
+  @keyframes blink{0%,80%,100%{opacity:.2;}40%{opacity:1;}}
+  @keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+  @keyframes pulseline{0%,100%{opacity:.3;}50%{opacity:1;}}
+  [data-reveal]{opacity:1;transform:none;}
+  @media (prefers-reduced-motion: no-preference){
+    [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);}
+    [data-reveal].is-visible{opacity:1;transform:none;}
+  }
+  .hv1:hover{color:var(--accent,#5b50e6);}
+    .hv2:hover{color:var(--accent,#5b50e6);}
+    .hv3:hover{color:var(--accent,#5b50e6);}
+    .hv4:hover{color:var(--accent,#5b50e6);}
+    .hv5:hover{background:var(--accent-h,#6c63f0);}
+    .hv6:hover{background:var(--accent-h,#6c63f0);transform:translateY(-1px);box-shadow:0 10px 26px var(--accent-soft,rgba(91,80,230,.28));}
+    .hv7:hover{border-color:rgba(20,22,30,0.3);background:#f7f8fa;}
+    .hv8:hover{background:#fafbfc;}
+    .hv9:hover{background:#fafbfc;}
+    .hv10:hover{background:#fafbfc;}
+    .hv11:hover{background:#fafbfc;}
+    .hv12:hover{background:#fafbfc;}
+    .hv13:hover{background:#fafbfc;}
+    .hv14:hover{transform:translateY(-1px);background:#eceef1;}
+    .hv15:hover{border-color:rgba(255,255,255,0.5);background:rgba(255,255,255,0.06);}
+    .hv16:hover{border-color:rgba(255,255,255,0.4);color:#fff;}
+    .hv17:hover{border-color:rgba(255,255,255,0.4);color:#fff;}
+    .hv18:hover{color:#15161a;}
+    .hv19:hover{color:#15161a;}
+    .hv20:hover{color:#15161a;}
+    .hv21:hover{color:#15161a;}
+    .hv22:hover{color:#15161a;}
+    .hv23:hover{color:#15161a;}
+    .hv24:hover{color:#15161a;}
+    .hv25:hover{color:#15161a;}
+    .hv26:hover{color:#15161a;}
+</style>
+</head>
+<body>
+<div id="top" style="font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#15161a;background:#fff;overflow-x:hidden;">
+
+  <nav data-nav="" style="position:sticky;top:0;z-index:9000;background:rgba(255,255,255,0.72);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(20,22,30,0);transition:border-color .3s ease,background .3s ease;">
+    <div style="max-width:1120px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:20px;">
+      <a href="#top" style="display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;letter-spacing:-0.01em;color:#15161a;text-decoration:none;flex:none;">
+        
+        Dani
+      </a>
+      <div style="display:flex;align-items:center;gap:30px;">
+        <a href="#work" style="font-size:14px;font-weight:400;color:#3a3d44;text-decoration:none;transition:color .2s;" class="hv1">Work</a>
+        <a href="#capabilities" style="font-size:14px;font-weight:400;color:#3a3d44;text-decoration:none;transition:color .2s;" class="hv2">Capabilities</a>
+        <a href="#experience" style="font-size:14px;font-weight:400;color:#3a3d44;text-decoration:none;transition:color .2s;" class="hv3">Experience</a>
+        <a href="#about" style="font-size:14px;font-weight:400;color:#3a3d44;text-decoration:none;transition:color .2s;" class="hv4">About</a>
+        <a href="#contact" style="display:inline-flex;align-items:center;background:var(--accent,#5b50e6);color:#fff;font-size:13px;font-weight:500;padding:8px 16px;border-radius:9px;text-decoration:none;transition:background .25s;" class="hv5">Get In Touch</a>
+      </div>
+    </div>
+  </nav>
+
+  <header style="position:relative;background:#fff;overflow:hidden;border-bottom:1px solid rgba(20,22,30,0.08);">
+    <div aria-hidden="true" style="position:absolute;inset:0;background-image:linear-gradient(rgba(20,22,30,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(20,22,30,0.035) 1px,transparent 1px);background-size:36px 36px;-webkit-mask-image:radial-gradient(120% 90% at 50% 0%,#000 35%,transparent 78%);mask-image:radial-gradient(120% 90% at 50% 0%,#000 35%,transparent 78%);pointer-events:none;"></div>
+    <div style="position:relative;max-width:1120px;margin:0 auto;padding:clamp(56px,8vw,96px) 24px clamp(40px,5vw,60px);">
+      
+        <div data-reveal="" data-delay="0" style="display:inline-flex;align-items:center;gap:8px;padding:6px 13px 6px 11px;border-radius:980px;background:rgba(26,156,71,0.12);color:#157a38;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;letter-spacing:0.04em;margin-bottom:22px;">
+          <span style="width:8px;height:8px;border-radius:50%;background:#1fb255;box-shadow:0 0 0 3px rgba(26,156,71,0.18);"></span>
+          OPEN TO OPPORTUNITIES
+        </div>
+      
+      <div data-reveal="" data-delay="60" style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent,#5b50e6);margin:0 0 18px;">AI Solutions Engineer</div>
+      <h1 data-reveal="" data-delay="110" style="font-size:clamp(38px,6.6vw,76px);line-height:1.02;font-weight:600;letter-spacing:-0.03em;margin:0;color:#15161a;max-width:15ch;">I build GenAI systems on advertising data.</h1>
+      <p data-reveal="" data-delay="170" style="font-size:clamp(17px,2.1vw,22px);line-height:1.5;font-weight:400;color:#565a63;max-width:60ch;margin:24px 0 0;">RAG and agent pipelines over four live ad platform APIs, config-driven and multi-tenant, so a new client onboards from a spreadsheet row. I care about the part most GenAI work skips: proving the output is correct, and writing the handover so the client team can run it without me.</p>
+      <div data-reveal="" data-delay="230" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:34px;">
+        <a href="#work" style="display:inline-flex;align-items:center;justify-content:center;background:var(--accent,#5b50e6);color:#fff;font-size:16px;font-weight:500;letter-spacing:-0.01em;padding:13px 24px;border-radius:11px;text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.08);transition:background .25s,transform .25s,box-shadow .25s;" class="hv6">View Work</a>
+        <a href="mailto:dani.muhammad.k@gmail.com" style="display:inline-flex;align-items:center;gap:5px;color:#15161a;font-size:16px;font-weight:500;padding:13px 18px;border:1px solid rgba(20,22,30,0.16);border-radius:11px;text-decoration:none;transition:border-color .2s,background .2s;" class="hv7">Email Me&nbsp;›</a>
+      </div>
+      <div data-reveal="" data-delay="290" style="display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:34px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.06em;color:#8a8d97;text-transform:uppercase;">
+        <span>Bali, Indonesia</span>
+        <span style="color:#cdd0d6;">/</span>
+        <span>Apple Developer Academy</span>
+        <span style="color:#cdd0d6;">/</span>
+        <span>IISMA ’24</span>
+        <span style="color:#cdd0d6;">/</span>
+        <span>IEEE SOFTT ’25</span>
+      </div>
+
+      <!-- Live system panel: Anagata agent -->
+      <div data-reveal="" data-delay="340" data-floaty="" style="margin-top:clamp(40px,5vw,60px);animation:floaty 9s ease-in-out 1.2s infinite;">
+        <div style="background:#fff;border:1px solid rgba(20,22,30,0.12);border-radius:18px;box-shadow:0 30px 70px rgba(20,22,40,.10),0 6px 16px rgba(20,22,40,.05);overflow:hidden;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(20,22,30,0.08);background:#fbfbfd;">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#565a63;">ad_report.agent</span>
+            <span style="display:inline-flex;align-items:center;gap:7px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.08em;color:var(--accent,#5b50e6);text-transform:uppercase;"><span style="width:8px;height:8px;border-radius:50%;background:var(--accent,#5b50e6);animation:blink 1.4s infinite;"></span>Running</span>
+          </div>
+          <div style="padding:18px 16px;display:flex;align-items:stretch;flex-wrap:wrap;gap:10px;">
+
+            <div style="flex:1 1 168px;min-width:158px;background:#fafbfc;border:1px solid rgba(20,22,30,0.09);border-radius:12px;padding:13px 14px;">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.12em;color:#9aa0aa;margin-bottom:9px;">01 · INPUT</div>
+              <div style="font-size:14px;font-weight:600;color:#15161a;margin-bottom:6px;">Natural Language</div>
+              <div style="font-size:12.5px;line-height:1.4;color:#6b6f78;">“Generate this week’s ad report.”</div>
+            </div>
+
+            <div style="flex:0 0 auto;align-self:center;color:#c4c7cf;font-family:'IBM Plex Mono',monospace;font-size:18px;">→</div>
+
+            <div style="flex:1 1 168px;min-width:158px;background:var(--accent-soft,rgba(91,80,230,0.07));border:1.5px solid var(--accent-line,rgba(91,80,230,0.28));border-radius:12px;padding:13px 14px;">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.12em;color:var(--accent,#5b50e6);margin-bottom:9px;">02 · AGENT</div>
+              <div style="font-size:14px;font-weight:600;color:#15161a;margin-bottom:8px;">LLM · RAGFlow</div>
+              <div style="display:flex;align-items:center;gap:6px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#565a63;">parse<span style="color:var(--accent,#5b50e6);">›</span>format<span style="color:var(--accent,#5b50e6);">›</span>run</div>
+              <div style="display:flex;gap:5px;margin-top:9px;">
+                <span style="width:6px;height:6px;border-radius:50%;background:var(--accent,#5b50e6);animation:blink 1.2s infinite;"></span>
+                <span style="width:6px;height:6px;border-radius:50%;background:var(--accent,#5b50e6);animation:blink 1.2s .2s infinite;"></span>
+                <span style="width:6px;height:6px;border-radius:50%;background:var(--accent,#5b50e6);animation:blink 1.2s .4s infinite;"></span>
+              </div>
+            </div>
+
+            <div style="flex:0 0 auto;align-self:center;color:#c4c7cf;font-family:'IBM Plex Mono',monospace;font-size:18px;">→</div>
+
+            <div style="flex:1 1 168px;min-width:158px;background:#fafbfc;border:1px solid rgba(20,22,30,0.09);border-radius:12px;padding:13px 14px;">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.12em;color:#9aa0aa;margin-bottom:9px;">03 · PLATFORMS</div>
+              <div style="font-size:14px;font-weight:600;color:#15161a;margin-bottom:9px;">4 Sources · OAuth&nbsp;2.0</div>
+              <div style="display:flex;flex-wrap:wrap;gap:5px;">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#3a3d44;background:#eef0f3;border-radius:6px;padding:3px 7px;">Google</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#3a3d44;background:#eef0f3;border-radius:6px;padding:3px 7px;">Yahoo</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#3a3d44;background:#eef0f3;border-radius:6px;padding:3px 7px;">Meta</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#3a3d44;background:#eef0f3;border-radius:6px;padding:3px 7px;">Drive</span>
+              </div>
+            </div>
+
+            <div style="flex:0 0 auto;align-self:center;color:#c4c7cf;font-family:'IBM Plex Mono',monospace;font-size:18px;">→</div>
+
+            <div style="flex:1 1 168px;min-width:158px;background:#fafbfc;border:1px solid rgba(26,156,71,0.28);border-radius:12px;padding:13px 14px;">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.12em;color:#9aa0aa;margin-bottom:9px;">04 · OUTPUT</div>
+              <div style="display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:#15161a;margin-bottom:6px;"><span style="color:#1a9c47;">✓</span>report.xlsx</div>
+              <div style="font-size:12.5px;line-height:1.4;color:#6b6f78;">Ready in <span style="font-family:'IBM Plex Mono',monospace;color:#15161a;">under 40s</span> · live formulas kept</div>
+            </div>
+
+          </div>
+          <div style="padding:11px 16px;border-top:1px solid rgba(20,22,30,0.07);background:#fbfbfd;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#6b6f78;display:flex;flex-wrap:wrap;gap:6px 16px;">
+            <span>3 min → under 40s</span><span style="color:var(--accent,#5b50e6);">80% faster</span><span>45,000 → ~500 rows</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- IMPACT STRIP -->
+  <section style="background:#0c0d10;padding:clamp(64px,8vw,92px) 24px;">
+    <div style="max-width:1120px;margin:0 auto;">
+      <p data-reveal="" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent-d,#8b84ff);margin:0 0 clamp(30px,4vw,46px);">// Measured impact</p>
+      <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:clamp(28px,4vw,44px);">
+        <div>
+          <div style="font-size:clamp(44px,5.6vw,68px);font-weight:600;letter-spacing:-0.03em;line-height:1;color:#f3f4f6;">98<span style="color:var(--accent-d,#8b84ff);">%</span></div>
+          <div style="font-size:14.5px;color:#9aa0aa;margin-top:12px;line-height:1.4;">reporting workflow<br><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6f747e;">45 min → under 40s</span></div>
+        </div>
+        <div>
+          <div style="font-size:clamp(44px,5.6vw,68px);font-weight:600;letter-spacing:-0.03em;line-height:1;color:#f3f4f6;">99<span style="color:var(--accent-d,#8b84ff);">%</span></div>
+          <div style="font-size:14.5px;color:#9aa0aa;margin-top:12px;line-height:1.4;">data noise cut<br><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6f747e;">45,000 → ~500 rows</span></div>
+        </div>
+        <div>
+          <div style="font-size:clamp(44px,5.6vw,68px);font-weight:600;letter-spacing:-0.03em;line-height:1;color:#f3f4f6;">89.9<span style="color:var(--accent-d,#8b84ff);">%</span></div>
+          <div style="font-size:14.5px;color:#9aa0aa;margin-top:12px;line-height:1.4;">sales growth driven<br><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6f747e;">College Essentials</span></div>
+        </div>
+        <div>
+          <div style="font-size:clamp(44px,5.6vw,68px);font-weight:600;letter-spacing:-0.03em;line-height:1;color:#f3f4f6;">Rp 26.87<span style="font-size: 0.4em; font-weight: 500; color: rgb(154, 160, 170);"> M</span></div>
+          <div style="font-size:14.5px;color:#9aa0aa;margin-top:12px;line-height:1.4;">revenue<br><span style="font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 12px; color: rgb(111, 116, 126);">across two cycles</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" style="background:#fff;padding:clamp(88px,11vw,140px) 24px;">
+    <div style="max-width:1120px;margin:0 auto;">
+      <div data-reveal="" style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,56px);">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.14em;color:#9aa0aa;">01</span>
+        <h2 style="font-size:clamp(30px,4.4vw,50px);font-weight:600;letter-spacing:-0.02em;line-height:1.05;margin:0;color:#15161a;">Systems I’ve shipped.</h2>
+        <p style="font-size:16px;color:#6b6f78;margin:0;max-width:42ch;line-height:1.5;flex:1 1 280px;">Production work — architected end to end, deployed, and handed off.</p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:clamp(16px,2vw,22px);">
+
+        <!-- Anagata feature -->
+        <article data-reveal="" style="border:1px solid rgba(20,22,30,0.11);border-radius:22px;overflow:hidden;background:#fff;">
+          <div style="display:flex;flex-wrap:wrap;">
+            <div style="flex:1 1 420px;padding:clamp(28px,3.4vw,44px);border-right:1px solid rgba(20,22,30,0.08);">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent,#5b50e6);margin-bottom:14px;">Flagship · Anagata Inc. · Tokyo (Remote) · 2026</div>
+              <h3 style="font-size:clamp(24px,2.9vw,34px);font-weight:600;letter-spacing:-0.02em;line-height:1.08;margin:0 0 14px;color:#15161a;">Conversational Ad-reporting Agent</h3>
+              <p style="font-size:16px;line-height:1.55;color:#565a63;margin:0 0 22px;max-width:52ch;">A RAGFlow + LLM agent that parses a natural-language request into structured JSON and autonomously generates client-ready advertising reports — no manual exports, no spreadsheets touched by hand.</p>
+              <ul style="list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:13px;">
+                <li style="display:flex;gap:11px;font-size:14.5px;line-height:1.5;color:#3a3d44;"><span style="color:var(--accent,#5b50e6);flex:none;font-family:'IBM Plex Mono',monospace;">—</span>Modular architecture — chat parser → formatter → runner — integrating Google, Yahoo (Search + Display) and Meta Ads via APIs with OAuth&nbsp;2.0.</li>
+                <li style="display:flex;gap:11px;font-size:14.5px;line-height:1.5;color:#3a3d44;"><span style="color:var(--accent,#5b50e6);flex:none;font-family:'IBM Plex Mono',monospace;">—</span>Config-driven and multi-tenant: 5 report types for two Japanese media clients; new clients onboard from a Google Sheet with zero code changes.</li>
+                <li style="display:flex;gap:11px;font-size:14.5px;line-height:1.5;color:#3a3d44;"><span style="color:var(--accent,#5b50e6);flex:none;font-family:'IBM Plex Mono',monospace;">—</span>Delivers into clients’ existing Google Drive Excel templates — live formula sheets preserved, share links unchanged. Full handover docs authored.</li>
+              </ul>
+              <div style="display:flex;flex-wrap:wrap;gap:7px;">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:5px 9px;">Python</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:5px 9px;">LLM</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:5px 9px;">RAGFlow</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:5px 9px;">OAuth 2.0</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:5px 9px;">Ads APIs</span>
+              </div>
+            </div>
+            <div style="flex:1 1 280px;padding:clamp(28px,3.4vw,44px);background:#fafbfc;display:grid;grid-template-columns:1fr 1fr;gap:1px;align-content:center;">
+              <div style="padding:14px 16px;">
+                <div style="font-size:clamp(30px,3.4vw,42px);font-weight:600;letter-spacing:-0.02em;color:#15161a;line-height:1;">99<span style="color:var(--accent,#5b50e6);">%</span></div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#8a8d97;margin-top:8px;line-height:1.4;">data noise cut</div>
+              </div>
+              <div style="padding:14px 16px;">
+                <div style="font-size:clamp(30px,3.4vw,42px);font-weight:600;letter-spacing:-0.02em;color:#15161a;line-height:1;">50–200<span style="color:var(--accent,#5b50e6);">+</span></div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#8a8d97;margin-top:8px;line-height:1.4;">reports / month</div>
+              </div>
+              <div style="padding:14px 16px;">
+                <div style="font-size:clamp(30px,3.4vw,42px);font-weight:600;letter-spacing:-0.02em;color:#15161a;line-height:1;">99<span style="color:var(--accent,#5b50e6);">%</span></div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#8a8d97;margin-top:8px;line-height:1.4;">noise cut<br>45k → ~500 rows</div>
+              </div>
+              <div style="padding:14px 16px;">
+                <div style="font-size:clamp(30px,3.4vw,42px);font-weight:600;letter-spacing:-0.02em;color:#15161a;line-height:1;">80<span style="color:var(--accent,#5b50e6);">%</span></div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#8a8d97;margin-top:8px;line-height:1.4;">pipeline runtime<br>3 min → under 40s</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- EVE feature -->
+        <article data-reveal="" style="border:1px solid rgba(20,22,30,0.11);border-radius:22px;overflow:hidden;background:#fff;">
+          <div style="display:flex;flex-wrap:wrap;">
+            <div style="flex:1 1 420px;padding:clamp(28px,3.4vw,44px);">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent,#5b50e6);margin-bottom:14px;">Apple Developer Academy · 2026</div>
+              <h3 style="font-size:clamp(24px,2.9vw,34px);font-weight:600;letter-spacing:-0.02em;line-height:1.08;margin:0 0 14px;color:#15161a;">EVE — On-Device Reminder Assistant</h3>
+              <p style="font-size:16px;line-height:1.55;color:#565a63;margin:0 0 22px;max-width:52ch;">An iOS assistant that learns your routine from calendar and location, then nudges you at the moment a reminder is actually useful. Everything runs on the phone. No cloud runtime, no third-party model.</p>
+              <ul style="list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:13px;">
+                <li style="display:flex;gap:11px;font-size:14.5px;line-height:1.5;color:#3a3d44;"><span style="color:var(--accent,#5b50e6);flex:none;font-family:'IBM Plex Mono',monospace;">—</span>Product manager on a team of five and the largest contributor in the repo, 33 of 95 commits. I own the location feature and worked on the Foundation Models layer.</li>
+                <li style="display:flex;gap:11px;font-size:14.5px;line-height:1.5;color:#3a3d44;"><span style="color:var(--accent,#5b50e6);flex:none;font-family:'IBM Plex Mono',monospace;">—</span>Calendar text is attacker-controllable — anyone who can send you an invite writes it. It is delimited before it reaches a prompt, forged closing tags are stripped, and the model is given no tools, so an injection can poison data but cannot act on it.</li>
+                <li style="display:flex;gap:11px;font-size:14.5px;line-height:1.5;color:#3a3d44;"><span style="color:var(--accent,#5b50e6);flex:none;font-family:'IBM Plex Mono',monospace;">—</span>A lexical grounding gate drops generated items naming nothing the context contained. Deliberately not embeddings: nearness to the subject is exactly what a plausible hallucination looks like.</li>
+              </ul>
+              <div style="display:flex;flex-wrap:wrap;gap:7px;">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:5px 9px;">Swift</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:5px 9px;">SwiftUI</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:5px 9px;">Foundation Models</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:5px 9px;">SwiftData</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:5px 9px;">EventKit</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:5px 9px;">CoreLocation</span>
+              </div>
+              <div style="margin-top:24px;">
+                <a href="https://github.com/cabbbbsss/CH4-AI-Reminder" style="display:inline-flex;align-items:center;gap:5px;color:var(--accent,#5b50e6);font-size:15px;font-weight:500;text-decoration:none;">Read the code&nbsp;›</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CS2 feature (reversed) -->
+        <article data-reveal="" style="border:1px solid rgba(20,22,30,0.11);border-radius:22px;overflow:hidden;background:#fff;">
+          <div style="display:flex;flex-wrap:wrap;flex-direction:row-reverse;">
+            <div style="flex:1 1 420px;padding:clamp(28px,3.4vw,44px);border-left:1px solid rgba(20,22,30,0.08);">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent,#5b50e6);margin-bottom:14px;">Industrial IoT · PT. CS2 Pola Sehat — Bogor · 2025</div>
+              <h3 style="font-size:clamp(24px,2.9vw,34px);font-weight:600;letter-spacing:-0.02em;line-height:1.08;margin:0 0 14px;color:#15161a;">Real-time Energy Monitoring System</h3>
+              <p style="font-size:16px;line-height:1.55;color:#565a63;margin:0 0 22px;max-width:52ch;">An end-to-end industrial IoT pipeline giving plant managers 24/7 visibility into energy use across 15 machines — adopted company-wide and validated in a peer-reviewed paper.</p>
+              <ul style="list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:13px;">
+                <li style="display:flex;gap:11px;font-size:14.5px;line-height:1.5;color:#3a3d44;"><span style="color:var(--accent,#5b50e6);flex:none;font-family:'IBM Plex Mono',monospace;">—</span>Telemetry pipeline: V-NET power/flow meters (Lua) → MQTT → Node-RED → InfluxDB → Grafana, with role-based 24/7 dashboards.</li>
+                <li style="display:flex;gap:11px;font-size:14.5px;line-height:1.5;color:#3a3d44;"><span style="color:var(--accent,#5b50e6);flex:none;font-family:'IBM Plex Mono',monospace;">—</span>Random Forest model for short-interval energy forecasting; automated monthly kWh reports with zero manual intervention.</li>
+                <li style="display:flex;gap:11px;font-size:14.5px;line-height:1.5;color:#3a3d44;"><span style="color:var(--accent,#5b50e6);flex:none;font-family:'IBM Plex Mono',monospace;">—</span>Kodular mobile app for maintenance — photo uploads, instant sync, and solved/unsolved status tracking.</li>
+              </ul>
+              <div style="display:flex;flex-wrap:wrap;gap:7px;">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:5px 9px;">MQTT</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:5px 9px;">Node-RED</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:5px 9px;">InfluxDB</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:5px 9px;">Grafana</span>
+                
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:5px 9px;">Lua</span>
+              </div>
+            </div>
+            <div style="flex:1 1 280px;padding:clamp(28px,3.4vw,44px);background:#fafbfc;display:flex;flex-direction:column;justify-content:center;gap:18px;">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:7px;">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#3a3d44;background:#fff;border:1px solid rgba(20,22,30,0.12);border-radius:7px;padding:6px 9px;">meters</span>
+                <span style="color:#c4c7cf;font-family:'IBM Plex Mono',monospace;">→</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#3a3d44;background:#fff;border:1px solid rgba(20,22,30,0.12);border-radius:7px;padding:6px 9px;">MQTT</span>
+                <span style="color:#c4c7cf;font-family:'IBM Plex Mono',monospace;">→</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#3a3d44;background:#fff;border:1px solid rgba(20,22,30,0.12);border-radius:7px;padding:6px 9px;">Node-RED</span>
+                <span style="color:#c4c7cf;font-family:'IBM Plex Mono',monospace;">→</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#3a3d44;background:#fff;border:1px solid rgba(20,22,30,0.12);border-radius:7px;padding:6px 9px;">InfluxDB</span>
+                <span style="color:#c4c7cf;font-family:'IBM Plex Mono',monospace;">→</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#fff;background:var(--accent,#5b50e6);border-radius:7px;padding:6px 9px;">Grafana</span>
+              </div>
+              <div style="display:flex;align-items:flex-end;gap:4px;height:64px;padding:0 2px;">
+                <span style="flex:1;height:38%;background:rgba(91,80,230,0.25);border-radius:3px 3px 0 0;"></span>
+                <span style="flex:1;height:56%;background:rgba(91,80,230,0.3);border-radius:3px 3px 0 0;"></span>
+                <span style="flex:1;height:44%;background:rgba(91,80,230,0.25);border-radius:3px 3px 0 0;"></span>
+                <span style="flex:1;height:72%;background:rgba(91,80,230,0.4);border-radius:3px 3px 0 0;"></span>
+                <span style="flex:1;height:60%;background:rgba(91,80,230,0.3);border-radius:3px 3px 0 0;"></span>
+                <span style="flex:1;height:88%;background:var(--accent,#5b50e6);border-radius:3px 3px 0 0;"></span>
+                <span style="flex:1;height:66%;background:rgba(91,80,230,0.35);border-radius:3px 3px 0 0;"></span>
+                <span style="flex:1;height:52%;background:rgba(91,80,230,0.28);border-radius:3px 3px 0 0;"></span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+                <span style="display:inline-flex;align-items:center;gap:7px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#157a38;"><span style="width:8px;height:8px;border-radius:50%;background:#1fb255;animation:blink 1.6s infinite;"></span>24/7 live</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.05em;color:var(--accent,#5b50e6);background:var(--accent-soft,rgba(91,80,230,0.1));border:1px solid var(--accent-line,rgba(91,80,230,0.22));border-radius:980px;padding:5px 11px;">IEEE SOFTT 2025 · AUTHOR</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Two-up: College Essentials + Academic -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(16px,2vw,22px);">
+
+          <article data-reveal="" style="border:1px solid rgba(20,22,30,0.11);border-radius:22px;background:#fff;padding:clamp(26px,3vw,36px);display:flex;flex-direction:column;">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent,#5b50e6);margin-bottom:14px;">Co-Founder · AI Automation &amp; Ops · 2023–24</div>
+            <h3 style="font-size:clamp(22px,2.5vw,28px);font-weight:600;letter-spacing:-0.02em;line-height:1.1;margin:0 0 12px;color:#15161a;">GPT-powered Commerce Ops</h3>
+            <p style="font-size:15px;line-height:1.55;color:#565a63;margin:0 0 22px;">GPT automation for product copy, customer messaging and campaign assets — plus systematized A/B testing of pricing and conversion.</p>
+            <div style="margin-top:auto;display:flex;gap:24px;flex-wrap:wrap;padding-top:18px;border-top:1px solid rgba(20,22,30,0.08);">
+              <div><div style="font-size:30px;font-weight:600;letter-spacing:-0.02em;color:#15161a;line-height:1;">89.9<span style="color:var(--accent,#5b50e6);">%</span></div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8a8d97;margin-top:7px;">sales growth</div></div>
+              <div><div style="font-size:30px;font-weight:600;letter-spacing:-0.02em;color:#15161a;line-height:1;">Rp&nbsp;26.87<span style="font-size:0.5em;font-weight:500;color:#8a8d97;">M</span></div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8a8d97;margin-top:7px;">revenue / 2 cycles</div></div>
+            </div>
+          </article>
+
+          <article data-reveal="" data-delay="80" style="border:1px solid rgba(20,22,30,0.11);border-radius:22px;background:#fff;padding:clamp(26px,3vw,36px);display:flex;flex-direction:column;">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent,#5b50e6);margin-bottom:14px;">Research · Coventry &amp; Telkom · 2024</div>
+            <h3 style="font-size:clamp(22px,2.5vw,28px);font-weight:600;letter-spacing:-0.02em;line-height:1.1;margin:0 0 12px;color:#15161a;">Large-scale Data Analysis</h3>
+            <p style="font-size:15px;line-height:1.55;color:#565a63;margin:0 0 22px;">Climate-pattern clustering over 2.3M+ points (K-Means, DBSCAN, Hierarchical) at Coventry; song-popularity modelling over 22,872 tracks at Telkom.</p>
+            <div style="margin-top:auto;display:flex;gap:24px;flex-wrap:wrap;padding-top:18px;border-top:1px solid rgba(20,22,30,0.08);">
+              <div><div style="font-size:30px;font-weight:600;letter-spacing:-0.02em;color:#15161a;line-height:1;">2.3M<span style="color:var(--accent,#5b50e6);">+</span></div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8a8d97;margin-top:7px;">data points</div></div>
+              <div><div style="font-size:30px;font-weight:600;letter-spacing:-0.02em;color:#15161a;line-height:1;">9<span style="color:var(--accent,#5b50e6);">+</span></div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8a8d97;margin-top:7px;">visualizations</div></div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section id="capabilities" style="background:#f5f6f8;padding:clamp(88px,11vw,140px) 24px;border-top:1px solid rgba(20,22,30,0.07);border-bottom:1px solid rgba(20,22,30,0.07);">
+    <div style="max-width:1120px;margin:0 auto;">
+      <div data-reveal="" style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,56px);">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.14em;color:#9aa0aa;">02</span>
+        <h2 style="font-size:clamp(30px,4.4vw,50px);font-weight:600;letter-spacing:-0.02em;line-height:1.05;margin:0;color:#15161a;">What I build with.</h2>
+        <p style="font-size:16px;color:#6b6f78;margin:0;max-width:42ch;line-height:1.5;flex:1 1 280px;">From the first prompt to production monitoring — the full stack, handled.</p>
+      </div>
+      <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1px;background:rgba(20,22,30,0.09);border:1px solid rgba(20,22,30,0.09);border-radius:18px;overflow:hidden;">
+
+        <div style="background:#fff;padding:30px 28px;transition:background .25s;" class="hvA">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--accent,#5b50e6);margin-bottom:16px;">01</div>
+          <h3 style="font-size:19px;font-weight:600;letter-spacing:-0.01em;margin:0 0 9px;color:#15161a;">Swift &amp; SwiftUI</h3>
+          <p style="font-size:14.5px;line-height:1.5;color:#6b6f78;margin:0;">iOS built the Apple way — SwiftData for persistence, EventKit, CoreLocation and UserNotifications for the system surface.</p>
+        </div>
+        <div style="background:#fff;padding:30px 28px;transition:background .25s;" class="hvB">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--accent,#5b50e6);margin-bottom:16px;">02</div>
+          <h3 style="font-size:19px;font-weight:600;letter-spacing:-0.01em;margin:0 0 9px;color:#15161a;">On-Device AI</h3>
+          <p style="font-size:14.5px;line-height:1.5;color:#6b6f78;margin:0;">Apple’s Foundation Models running locally. Structured output with @Generable, streamed responses, prewarming to kill first-token lag.</p>
+        </div>
+        <div style="background:#fff;padding:30px 28px;transition:background .25s;" class="hvC">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--accent,#5b50e6);margin-bottom:16px;">03</div>
+          <h3 style="font-size:19px;font-weight:600;letter-spacing:-0.01em;margin:0 0 9px;color:#15161a;">Trustworthy Model Output</h3>
+          <p style="font-size:14.5px;line-height:1.5;color:#6b6f78;margin:0;">Untrusted-input delimiting, grounding gates and deterministic validation — so a model that invents something cannot ship it to the user.</p>
+        </div>
+        <div style="background:#fff;padding:30px 28px;transition:background .25s;" class="hv8">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--accent,#5b50e6);margin-bottom:16px;">04</div>
+          <h3 style="font-size:19px;font-weight:600;letter-spacing:-0.01em;margin:0 0 9px;color:#15161a;">Agentic LLM Pipelines</h3>
+          <p style="font-size:14.5px;line-height:1.5;color:#6b6f78;margin:0;">Modular parser → formatter → runner agents on a hosted LLM. Function calling, structured JSON, provider-agnostic backends.</p>
+        </div>
+        <div style="background:#fff;padding:30px 28px;transition:background .25s;" class="hv9">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--accent,#5b50e6);margin-bottom:16px;">05</div>
+          <h3 style="font-size:19px;font-weight:600;letter-spacing:-0.01em;margin:0 0 9px;color:#15161a;">RAG Systems</h3>
+          <p style="font-size:14.5px;line-height:1.5;color:#6b6f78;margin:0;">Grounded retrieval with RAGFlow and custom pipelines — turning fragmented sources into reproducible, structured output.</p>
+        </div>
+        <div style="background:#fff;padding:30px 28px;transition:background .25s;" class="hv10">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--accent,#5b50e6);margin-bottom:16px;">06</div>
+          <h3 style="font-size:19px;font-weight:600;letter-spacing:-0.01em;margin:0 0 9px;color:#15161a;">Workflow Automation</h3>
+          <p style="font-size:14.5px;line-height:1.5;color:#6b6f78;margin:0;">Config-driven, multi-tenant pipelines in Python and n8n. New clients onboard from a spreadsheet — zero code changes.</p>
+        </div>
+        <div style="background:#fff;padding:30px 28px;transition:background .25s;" class="hv11">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--accent,#5b50e6);margin-bottom:16px;">07</div>
+          <h3 style="font-size:19px;font-weight:600;letter-spacing:-0.01em;margin:0 0 9px;color:#15161a;">APIs &amp; Integrations</h3>
+          <p style="font-size:14.5px;line-height:1.5;color:#6b6f78;margin:0;">REST and OAuth&nbsp;2.0 across Google, Yahoo and Meta Ads, Google Drive and webhooks — unified into one clean interface.</p>
+        </div>
+        <div style="background:#fff;padding:30px 28px;transition:background .25s;" class="hv12">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--accent,#5b50e6);margin-bottom:16px;">08</div>
+          <h3 style="font-size:19px;font-weight:600;letter-spacing:-0.01em;margin:0 0 9px;color:#15161a;">Real-time Data &amp; ML</h3>
+          <p style="font-size:14.5px;line-height:1.5;color:#6b6f78;margin:0;">MQTT → Node-RED → InfluxDB → Grafana telemetry, with Scikit-learn forecasting (Random Forest) and clustering.</p>
+        </div>
+        <div style="background:#fff;padding:30px 28px;transition:background .25s;" class="hv13">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--accent,#5b50e6);margin-bottom:16px;">09</div>
+          <h3 style="font-size:19px;font-weight:600;letter-spacing:-0.01em;margin:0 0 9px;color:#15161a;">Cloud &amp; Delivery</h3>
+          <p style="font-size:14.5px;line-height:1.5;color:#6b6f78;margin:0;">Docker Compose, VPS provisioning and Cloudflare Tunnel, Git and Linux — shipped with handover docs so teams can run it without me.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" style="background:#fff;padding:clamp(88px,11vw,140px) 24px;">
+    <div style="max-width:1120px;margin:0 auto;">
+      <div data-reveal="" style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,56px);">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.14em;color:#9aa0aa;">03</span>
+        <h2 style="font-size:clamp(30px,4.4vw,50px);font-weight:600;letter-spacing:-0.02em;line-height:1.05;margin:0;color:#15161a;">Experience.</h2>
+      </div>
+      <div style="display:flex;flex-direction:column;">
+
+        <div data-reveal="" style="display:flex;flex-wrap:wrap;gap:8px 32px;padding:26px 0;border-top:1px solid rgba(20,22,30,0.12);">
+          <div style="flex:0 0 168px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#8a8d97;padding-top:4px;">Jan–May 2026</div>
+          <div style="flex:1 1 380px;">
+            <h3 style="font-size:19px;font-weight:600;letter-spacing:-0.01em;margin:0 0 4px;color:#15161a;">AI Engineer</h3>
+            <div style="font-size:14px;color:#8a8d97;margin-bottom:10px;">Anagata Inc. · Tokyo, Japan (Remote)</div>
+            <p style="font-size:14.5px;line-height:1.5;color:#565a63;margin:0;max-width:70ch;">Built a conversational RAGFlow + LLM agent that turns natural-language requests into finished ad reports across four platforms — config-driven, multi-tenant, built primarily by me on a two-person team, delivered to two Japanese media clients through my CTO.</p>
+          </div>
+        </div>
+
+        <div data-reveal="" style="display:flex;flex-wrap:wrap;gap:8px 32px;padding:26px 0;border-top:1px solid rgba(20,22,30,0.12);">
+          <div style="flex:0 0 168px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#8a8d97;padding-top:4px;">Mar–Jul 2025</div>
+          <div style="flex:1 1 380px;">
+            <h3 style="font-size:19px;font-weight:600;letter-spacing:-0.01em;margin:0 0 4px;color:#15161a;">IoT Engineer</h3>
+            <div style="font-size:14px;color:#8a8d97;margin-bottom:10px;">PT. CS2 Pola Sehat (OT Group) · Bogor, Indonesia</div>
+            <p style="font-size:14.5px;line-height:1.5;color:#565a63;margin:0;max-width:70ch;">Architected an end-to-end IIoT monitoring system across 15 machines (MQTT → Node-RED → InfluxDB → Grafana) with Random Forest forecasting — adopted company-wide. Authored the validating IEEE SOFTT 2025 paper.</p>
+          </div>
+        </div>
+
+        <div data-reveal="" style="display:flex;flex-wrap:wrap;gap:8px 32px;padding:26px 0;border-top:1px solid rgba(20,22,30,0.12);">
+          <div style="flex:0 0 168px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#8a8d97;padding-top:4px;">May 2023–Jul 2024</div>
+          <div style="flex:1 1 380px;">
+            <h3 style="font-size:19px;font-weight:600;letter-spacing:-0.01em;margin:0 0 4px;color:#15161a;">Co-Founder — AI Automation &amp; Operations</h3>
+            <div style="font-size:14px;color:#8a8d97;margin-bottom:10px;">College Essentials</div>
+            <p style="font-size:14.5px;line-height:1.5;color:#565a63;margin:0;max-width:70ch;">GPT-powered content and systematized A/B testing of pricing and conversion drove 89.9% sales growth and Rp&nbsp;26.87M revenue across two cycles.</p>
+          </div>
+        </div>
+
+        <div data-reveal="" style="display:flex;flex-wrap:wrap;gap:8px 32px;padding:26px 0;border-top:1px solid rgba(20,22,30,0.12);border-bottom:1px solid rgba(20,22,30,0.12);">
+          <div style="flex:0 0 168px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#8a8d97;padding-top:4px;">2023</div>
+          <div style="flex:1 1 380px;">
+            <h3 style="font-size:19px;font-weight:600;letter-spacing:-0.01em;margin:0 0 4px;color:#15161a;">Deputy Event Chair (External Divisions)</h3>
+            <div style="font-size:14px;color:#8a8d97;margin-bottom:10px;">HIPMI PT Universitas Telkom · Bandung</div>
+            <p style="font-size:14.5px;line-height:1.5;color:#565a63;margin:0;max-width:70ch;">Led 20+ members across OPEN MIND and the Young Entrepreneur Camp 2023, over 300 participants combined. Oversaw the four external-facing divisions: fundraising, public relations, publicity and documentation, and medical.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BACKGROUND: Education + Honors -->
+  <section style="background:#f5f6f8;padding:clamp(88px,11vw,140px) 24px;border-top:1px solid rgba(20,22,30,0.07);">
+    <div style="max-width:1120px;margin:0 auto;">
+      <div data-reveal="" style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,56px);">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.14em;color:#9aa0aa;">04</span>
+        <h2 style="font-size:clamp(30px,4.4vw,50px);font-weight:600;letter-spacing:-0.02em;line-height:1.05;margin:0;color:#15161a;">Education &amp; Recognition.</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(28px,4vw,56px);">
+
+        <div data-reveal="">
+          <h3 style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#8a8d97;margin:0 0 22px;font-weight:500;">Education</h3>
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div style="padding-bottom:20px;border-bottom:1px solid rgba(20,22,30,0.1);">
+              <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;"><span style="font-size:16px;font-weight:600;color:#15161a;">Apple Developer Academy</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8a8d97;">2026</span></div>
+              <div style="font-size:14px;color:#6b6f78;margin-top:5px;line-height:1.45;">iOS Development &amp; Challenge-Based Learning · International Cohort</div>
+            </div>
+            <div style="padding-bottom:20px;border-bottom:1px solid rgba(20,22,30,0.1);">
+              <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;"><span style="font-size:16px;font-weight:600;color:#15161a;">Universitas Terbuka (Indonesia Open University)</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8a8d97;">2026–28</span></div>
+              <div style="font-size:14px;color:#6b6f78;margin-top:5px;line-height:1.45;">Bachelor’s, Information Systems · In progress · State University</div>
+            </div>
+            <div style="padding-bottom:20px;border-bottom:1px solid rgba(20,22,30,0.1);">
+              <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;"><span style="font-size:16px;font-weight:600;color:#15161a;">Coventry University, UK</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8a8d97;">2024</span></div>
+              <div style="font-size:14px;color:#6b6f78;margin-top:5px;line-height:1.45;">AI &amp; Networking · IISMA Awardee (Indonesian Government Scholarship)</div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;"><span style="font-size:16px;font-weight:600;color:#15161a;">Telkom University</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8a8d97;">2022–25</span></div>
+              <div style="font-size:14px;color:#6b6f78;margin-top:5px;line-height:1.45;">Associate Degree, Applied Information Systems · CGPA 3.83 / 4.00</div>
+            </div>
+          </div>
+        </div>
+
+        <div data-reveal="" data-delay="80">
+          <h3 style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#8a8d97;margin:0 0 22px;font-weight:500;">Honors &amp; recognition</h3>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div style="display:flex;gap:13px;"><span style="flex:none;color:var(--accent,#5b50e6);font-family:'IBM Plex Mono',monospace;font-size:14px;">◆</span><div><div style="font-size:15.5px;font-weight:600;color:#15161a;">Selected — Apple Developer Academy</div><div style="font-size:13.5px;color:#6b6f78;margin-top:3px;">International Cohort</div></div></div>
+            <div style="display:flex;gap:13px;"><span style="flex:none;color:var(--accent,#5b50e6);font-family:'IBM Plex Mono',monospace;font-size:14px;">◆</span><div><div style="font-size:15.5px;font-weight:600;color:#15161a;">IISMA 2024 Awardee</div><div style="font-size:13.5px;color:#6b6f78;margin-top:3px;">Indonesian Government UK Scholarship → Coventry</div></div></div>
+            <div style="display:flex;gap:13px;"><span style="flex:none;color:var(--accent,#5b50e6);font-family:'IBM Plex Mono',monospace;font-size:14px;">◆</span><div><div style="font-size:15.5px;font-weight:600;color:#15161a;">IEEE SOFTT 2025 — Author</div><div style="font-size:13.5px;color:#6b6f78;margin-top:3px;">IIoT + ML Predictive-Analytics Research</div></div></div>
+            <div style="display:flex;gap:13px;"><span style="flex:none;color:var(--accent,#5b50e6);font-family:'IBM Plex Mono',monospace;font-size:14px;">◆</span><div><div style="font-size:15.5px;font-weight:600;color:#15161a;">Top 3 — SejutaCita Global Careers, Singapore 2025</div><div style="font-size:13.5px;color:#6b6f78;margin-top:3px;">Panel Speaker at Grab HQ on Applying AI in Student Learning</div></div></div>
+            <div style="display:flex;gap:13px;"><span style="flex:none;color:var(--accent,#5b50e6);font-family:'IBM Plex Mono',monospace;font-size:14px;">◆</span><div><div style="font-size:15.5px;font-weight:600;color:#15161a;">2nd place — Coventry Business Club Pitch</div><div style="font-size:13.5px;color:#6b6f78;margin-top:3px;">Pitch Competition, 2024</div></div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" style="background:#fff;padding:clamp(88px,11vw,140px) 24px;border-top:1px solid rgba(20,22,30,0.07);">
+    <div style="max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:flex-start;gap:clamp(36px,5vw,68px);">
+      <div data-reveal="" style="flex:1 1 300px;max-width:400px;">
+        <img src="assets/dani.jpg" alt="Muhammad Dani" style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 28%;border-radius:18px;border:1px solid rgba(20,22,30,0.1);box-shadow:0 24px 56px rgba(20,22,40,.14);">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#9aa0aa;margin-top:12px;letter-spacing:0.04em;">London, 2024 · IISMA</div>
+      </div>
+      <div data-reveal="" data-delay="80" style="flex:2 1 380px;">
+        <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:24px;">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.14em;color:#9aa0aa;">05</span>
+          <h2 style="font-size:clamp(26px,3.4vw,40px);font-weight:600;letter-spacing:-0.02em;line-height:1.12;margin:0;color:#15161a;">About.</h2>
+        </div>
+        <p style="font-size:clamp(16px,1.7vw,18px);line-height:1.6;color:#3a3d44;margin:0 0 18px;">I’m Dani, an AI solutions engineer based in Bali, Indonesia. I build GenAI systems that run against live business data, mostly RAG and agent pipelines in Python, and I write the handover docs so the team that owns the system afterwards can actually run it.</p>
+        <p style="font-size:clamp(16px,1.7vw,18px);line-height:1.6;color:#565a63;margin:0 0 18px;">Most of that work is server side: agentic LLM pipelines, RAG, and the real-time data infrastructure underneath them. At the Apple Developer Academy I have been solving the same problem on device in Swift, which is where I learned to treat a user’s own data as untrusted input. I care about systems that are reproducible, observable and safe to hand off, not scripts only their author can run.</p>
+        <p style="font-size:clamp(16px,1.7vw,18px);line-height:1.6;color:#565a63;margin:0 0 28px;">I’m at the Apple Developer Academy until December 2026, and finishing a B.Sc. in Information Systems in 2028.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px 26px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#565a63;margin-bottom:28px;">
+          <span>Indonesian — <span style="color:#15161a;">Native</span></span>
+          <span style="color:#cdd0d6;">/</span>
+          <span>English — <span style="color:#15161a;">TOEIC 845 (B2)</span></span>
+        </div>
+        <p style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.14em;text-transform:uppercase;color:#8a8d97;margin:0 0 14px;">Stack</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:6px 11px;">Swift</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:6px 11px;">SwiftUI</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:6px 11px;">SwiftData</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:6px 11px;">Foundation Models</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:6px 11px;">EventKit</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:6px 11px;">CoreLocation</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:6px 11px;">UserNotifications</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:6px 11px;">Python</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:6px 11px;">LLM</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:6px 11px;">LangChain</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:6px 11px;">RAGFlow</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:6px 11px;">FastAPI</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:6px 11px;">SQL</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:6px 11px;">Docker</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:6px 11px;">MQTT</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:6px 11px;">Node-RED</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:6px 11px;">InfluxDB</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:6px 11px;">Grafana</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:6px 11px;">Scikit-learn</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:6px 11px;">n8n</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#3a3d44;background:#f2f3f6;border:1px solid rgba(20,22,30,0.07);border-radius:7px;padding:6px 11px;">Lua</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="position:relative;overflow:hidden;background:#0c0d10;padding:clamp(96px,13vw,160px) 24px;">
+    <div aria-hidden="true" style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.04) 1px,transparent 1px);background-size:42px 42px;-webkit-mask-image:radial-gradient(100% 80% at 50% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(100% 80% at 50% 0%,#000 30%,transparent 75%);pointer-events:none;"></div>
+    <div data-reveal="" style="position:relative;max-width:1120px;margin:0 auto;">
+      <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:22px;">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.14em;color:#6f747e;">06</span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent-d,#8b84ff);">Contact</span>
+      </div>
+      <h2 style="font-size:clamp(32px,5.2vw,60px);font-weight:600;letter-spacing:-0.025em;line-height:1.04;margin:0;color:#f3f4f6;max-width:18ch;">Let’s build something that ships.</h2>
+      <p style="font-size:clamp(17px,2vw,21px);font-weight:400;color:#9aa0aa;max-width:60ch;margin:22px 0 0;line-height:1.5;">Open to AI, solutions and forward-deployed engineering roles and internships. Willing to relocate. Based in Bali, Indonesia.</p>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:38px;">
+        <a href="mailto:dani.muhammad.k@gmail.com" style="display:inline-flex;align-items:center;gap:9px;background:#fff;color:#15161a;font-size:16px;font-weight:500;padding:14px 24px;border-radius:11px;text-decoration:none;transition:transform .25s,background .25s;" class="hv14">dani.muhammad.k@gmail.com</a>
+        <a href="https://wa.me/6287782310023" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,0.22);color:#f3f4f6;font-size:15px;font-weight:500;padding:14px 22px;border-radius:11px;text-decoration:none;transition:border-color .25s,background .25s;" class="hv15">WhatsApp</a>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px;">
+        <a href="https://linkedin.com/in/danimuhammad" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;color:#c7cbd2;font-family:'IBM Plex Mono',monospace;font-size:13px;text-decoration:none;border:1px solid rgba(255,255,255,0.16);border-radius:9px;padding:10px 16px;transition:border-color .25s,color .25s;" class="hv16">LinkedIn</a>
+        <a href="https://github.com/codeby-dani" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;color:#c7cbd2;font-family:'IBM Plex Mono',monospace;font-size:13px;text-decoration:none;border:1px solid rgba(255,255,255,0.16);border-radius:9px;padding:10px 16px;transition:border-color .25s,color .25s;" class="hv17">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background:#f5f6f8;color:#6b6f78;padding:clamp(48px,6vw,72px) 24px clamp(34px,4vw,46px);font-size:13px;line-height:1.5;border-top:1px solid rgba(20,22,30,0.08);">
+    <div style="max-width:1120px;margin:0 auto;">
+      <div style="display:flex;flex-wrap:wrap;gap:40px 56px;justify-content:space-between;border-bottom:1px solid rgba(20,22,30,0.1);padding-bottom:32px;">
+        <div style="max-width:320px;">
+          <div style="display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;letter-spacing:-0.01em;color:#15161a;margin-bottom:12px;">Dani</div><p style="margin:0;font-size:13px;line-height:1.55;color:#8a8d97;">AI Solutions Engineer. RAG and agent pipelines on live business data, with on-device AI in Swift from the Apple Developer Academy.</p>
+          
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:48px;">
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#15161a;margin-bottom:2px;">Sections</span>
+            <a href="#work" style="color:#6b6f78;text-decoration:none;" class="hv18">Work</a>
+            <a href="#capabilities" style="color:#6b6f78;text-decoration:none;" class="hv19">Capabilities</a>
+            <a href="#experience" style="color:#6b6f78;text-decoration:none;" class="hv20">Experience</a>
+            <a href="#about" style="color:#6b6f78;text-decoration:none;" class="hv21">About</a>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#15161a;margin-bottom:2px;">Connect</span>
+            <a href="mailto:dani.muhammad.k@gmail.com" style="color:#6b6f78;text-decoration:none;" class="hv22">Email</a>
+            <a href="https://linkedin.com/in/danimuhammad" target="_blank" rel="noopener" style="color:#6b6f78;text-decoration:none;" class="hv23">LinkedIn</a>
+            <a href="https://github.com/codeby-dani" target="_blank" rel="noopener" style="color:#6b6f78;text-decoration:none;" class="hv24">GitHub</a>
+            <a href="https://wa.me/6287782310023" target="_blank" rel="noopener" style="color:#6b6f78;text-decoration:none;" class="hv25">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+      <div style="padding-top:22px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;">
+        <p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8a8d97;">© 2026 Muhammad Dani · Bali, Indonesia</p>
+        <a href="#top" style="color:#6b6f78;text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-family:'IBM Plex Mono',monospace;font-size:12px;" class="hv26">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  
+</div>
+<script>
+(function () {
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+  var show = function (el) {
+    if (el.dataset.shown) return;
+    el.dataset.shown = '1';
+    var d = parseFloat(el.getAttribute('data-delay') || '0');
+    el.style.transitionDelay = d + 'ms';
+    el.classList.add('is-visible');
+  };
+  var check = function () {
+    var h = window.innerHeight || 800;
+    reveals.forEach(function (el) {
+      if (el.dataset.shown) return;
+      var r = el.getBoundingClientRect();
+      if (r.top < h * 0.92 && r.bottom > -60) show(el);
+    });
+  };
+  window.addEventListener('scroll', check, { passive: true });
+  window.addEventListener('resize', check, { passive: true });
+  requestAnimationFrame(check);
+
+  var nav = document.querySelector('[data-nav]');
+  var onScroll = function () {
+    if (!nav) return;
+    var s = window.scrollY > 8;
+    nav.style.borderBottomColor = s ? 'rgba(20,22,30,0.1)' : 'rgba(20,22,30,0)';
+    nav.style.background = s ? 'rgba(255,255,255,0.86)' : 'rgba(255,255,255,0.72)';
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
